@@ -7,6 +7,8 @@ from scion_sdk.http.options import HttpClientOptions
 from scion_sdk.tls.profile import ResolvedTLSProfile
 from scion_sdk.tls.resolve import resolve_tls_profile
 
+_DEFAULT_TIMEOUT = 30
+
 
 def _reject_unbounded_or_control_chars(
     value: str, max_length: int, error_message: str
@@ -80,6 +82,7 @@ class ApiClientBase:
         if forbidden_transport_overrides:
             raise ValueError("per-request TLS policy overrides are not accepted")
         url = f"{self.base_url}/{path.lstrip('/')}"
+        kwargs.setdefault("timeout", _DEFAULT_TIMEOUT)
         response = self.session.request(method, url, **kwargs)
         response.raise_for_status()
         try:
