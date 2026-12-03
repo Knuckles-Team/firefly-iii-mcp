@@ -17,13 +17,15 @@ malformed record). Node ids follow ``firefly:<class>:<externalId>`` and each
 
 from __future__ import annotations
 
+import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
+    ContractSource,
     ChangeSet,
     Entity,
-    IngestBinding,
     IngestError,
     IngestUnavailableError,
     KnowledgeIngest,
@@ -33,10 +35,16 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("firefly_iii_mcp.kg")
 
-_ENTITY_BINDING = IngestBinding(connector="firefly-iii-mcp", stream="firefly")
-_DOCUMENT_BINDING = IngestBinding(
-    connector="firefly-iii-mcp", stream="firefly-documents"
-)
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_ENTITY_BINDING = CONTRACT.bind("firefly-iii-mcp", "firefly")
+_DOCUMENT_BINDING = CONTRACT.bind("firefly-iii-mcp", "firefly-documents")
 
 
 def _to_entity(record: dict[str, Any]) -> Entity:
