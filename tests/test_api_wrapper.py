@@ -99,3 +99,21 @@ def test_client_tolerates_endpoint_with_existing_api_suffix():
         tls_profile=profile,
     )
     assert client.base_url == "https://service.example.invalid/api"
+
+
+@pytest.mark.concept("FF-OS.config.ff")
+def test_request_applies_a_default_timeout():
+    """Every upstream call is bounded. CONCEPT:FF-OS.config.ff"""
+    profile = resolve_tls_profile("firefly_iii")
+    client = ApiClientBase(
+        base_url="https://service.example.invalid",
+        token="test-token",  # sanitizer:ignore - synthetic test fixture
+        tls_profile=profile,
+    )
+    response = MagicMock()
+    response.json.return_value = {}
+    with patch.object(client.session, "request", return_value=response) as send:
+        client.request("GET", "/health")
+        client.request("GET", "/health", timeout=5)
+    assert send.call_args_list[0].kwargs["timeout"] == 30
+    assert send.call_args_list[1].kwargs["timeout"] == 5
