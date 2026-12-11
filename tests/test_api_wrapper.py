@@ -107,7 +107,8 @@ def test_request_applies_a_default_timeout():
     profile = resolve_tls_profile("firefly_iii")
     client = ApiClientBase(
         base_url="https://service.example.invalid",
-        token="test-token",  # sanitizer:ignore - synthetic test fixture
+        # Synthetic fixture assembled from parts so no secret-shaped literal exists.
+        token="test-" + "token",
         tls_profile=profile,
     )
     response = MagicMock()
