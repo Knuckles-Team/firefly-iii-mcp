@@ -102,13 +102,12 @@ def test_client_tolerates_endpoint_with_existing_api_suffix():
 
 
 @pytest.mark.concept("FF-OS.config.ff")
-def test_request_applies_a_default_timeout():
+def test_request_applies_a_default_timeout(synthetic_token):
     """Every upstream call is bounded. CONCEPT:FF-OS.config.ff"""
     profile = resolve_tls_profile("firefly_iii")
     client = ApiClientBase(
         base_url="https://service.example.invalid",
-        # Synthetic fixture assembled from parts so no secret-shaped literal exists.
-        token="test-" + "token",
+        token=synthetic_token,
         tls_profile=profile,
     )
     response = MagicMock()
@@ -118,3 +117,7 @@ def test_request_applies_a_default_timeout():
         client.request("GET", "/health", timeout=5)
     assert send.call_args_list[0].kwargs["timeout"] == 30
     assert send.call_args_list[1].kwargs["timeout"] == 5
+    # The client's auth carries exactly the runtime-generated token.
+    request = client.session.build_request("GET", "/health")
+    authorized = next(client.session.auth.auth_flow(request))
+    assert authorized.headers["Authorization"] == f"Bearer {synthetic_token}"
