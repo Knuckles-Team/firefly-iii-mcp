@@ -60,3 +60,28 @@ Agents rely on `firefly-iii-mcp` declaring its whole surface: an ontology that r
 |---|---|---|---|---|
 | FR-001 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+
+## Cross-connector use cases
+
+The firefly-iii-mcp connector's served record classes join with the classes other fleet connectors serve through the identities below. Each competency question joins a class this connector serves with a declared core class the fleet's queries read.
+
+### CQ-1 Which served account records reference a person through the heldBy link?
+
+- Join keys: the served account identity and the person it references through heldBy.
+- OWL: :Account :heldBy core:Person.
+- SHACL: every served account that follows heldBy resolves to a declared core:Person.
+- UQL: SELECT ?d ?c WHERE { ?d a firefly:Account ; firefly:heldBy ?c . ?c a core:Person }.
+
+### CQ-2 Which served account records do the fleet's account queries cover?
+
+- Join keys: the served account identity to the account catalog it rolls up onto.
+- OWL: :Account rdfs:subClassOf core:Account.
+- SHACL: every served account resolves to its declared core:Account parent.
+- UQL: SELECT ?x WHERE { ?x a firefly:Account }.
+
+### CQ-3 Which served transaction records do the fleet's ledger transaction queries cover?
+
+- Join keys: the served transaction identity to the ledger transaction catalog it rolls up onto.
+- OWL: :Transaction rdfs:subClassOf core:LedgerTransaction.
+- SHACL: every served transaction resolves to its declared core:LedgerTransaction parent.
+- UQL: SELECT ?x WHERE { ?x a firefly:Transaction }.
