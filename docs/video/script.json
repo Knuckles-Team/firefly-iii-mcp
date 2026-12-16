@@ -1,0 +1,32 @@
+{
+  "topic": "firefly-iii-mcp — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "This repository is actively maintained - Contributions are welcome!"
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "firefly-iii-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Per-tool toggles — enable or disable each tool domain with environment switches."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "One typed tool per Firefly III operation, named firefly_iii_<operation> (230 tools)."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Enterprise-ready — OTEL/Langfuse telemetry and optional Eunomia access governance."
+    }
+  ]
+}
