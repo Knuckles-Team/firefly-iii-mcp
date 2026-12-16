@@ -85,3 +85,5 @@ The firefly-iii-mcp connector's served record classes join with the classes othe
 - OWL: :Transaction rdfs:subClassOf core:LedgerTransaction.
 - SHACL: every served transaction resolves to its declared core:LedgerTransaction parent.
 - UQL: SELECT ?x WHERE { ?x a firefly:Transaction }.
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R006; it resolves against pipelines' main when its hosting PR merges).
