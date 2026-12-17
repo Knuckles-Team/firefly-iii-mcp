@@ -43,11 +43,19 @@ Agents rely on `firefly-iii-mcp` declaring its whole surface: an ontology that r
 
 - **FR-001**: Default content. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Surface completeness. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Bookkeeper agent: book every movement of money once, correctly and to the right accounts. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R005`.
+- **FR-004**: Budget planner agent: keep spending plans current and show where money goes. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R006`.
+- **FR-005**: Finance administrator agent: keep automation, access and data lifecycle controlled and reviewable. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R007`.
+- **FR-006**: Firefly III operator agent: keep the ledger correct and report on it without exposing sensitive data. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R008`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R001`.
 - **SC-002**: The surface audit reports no gap for the ontology, contracts, links and prompts. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `firefly-iii-bookkeeper` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R005`.
+- **SC-004**: The prompt `firefly-iii-budget-planner` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R006`.
+- **SC-005**: The prompt `firefly-iii-finance-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R007`.
+- **SC-006**: The prompt `firefly-iii-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R008`.
 
 ## Assumptions
 
@@ -60,6 +68,10 @@ Agents rely on `firefly-iii-mcp` declaring its whole surface: an ontology that r
 |---|---|---|---|---|
 | FR-001 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 

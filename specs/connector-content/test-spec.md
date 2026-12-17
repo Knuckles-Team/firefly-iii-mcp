@@ -6,6 +6,10 @@ Governing spec: [spec.md](spec.md).
 |---|---|---|---|
 | T-001 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py` | The listings include the packaged skills, ontology and prompts. |
 | T-002 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R002` | `tests/test_surface_contracts.py` | The SDK surface and roll-up checks report no gap. |
+| T-003 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R005` | `tests/test_agent_rows.py` | The prompt `firefly-iii-bookkeeper` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `firefly-iii-budget-planner` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `firefly-iii-finance-administrator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `firefly-iii-operator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Row test entries
 
