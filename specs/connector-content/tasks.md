@@ -13,3 +13,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T007 [US1] CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R006 Budget planner agent: keep spending plans current and show where money goes.
 - [ ] T008 [US1] CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R007 Finance administrator agent: keep automation, access and data lifecycle controlled and reviewable.
 - [ ] T009 [US1] CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R008 Firefly III operator agent: keep the ledger correct and report on it without exposing sensitive data.
+- [ ] T010 [US1] CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R009 The connector declares what it provides to the core.
