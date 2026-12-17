@@ -6,4 +6,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 
 - [ ] T001 [US1] CONN-FIREFLY-III-MCP-SDK-CENTRALIZATION-R001 Governed HTTP.
 - [ ] T002 [US1] CONN-FIREFLY-III-MCP-SDK-CENTRALIZATION-R002 Adopt scion-sdk 0.10.0 import paths. Size: S, 1 PR, 30 minutes.
-- [x] T003 [US1] CONN-FIREFLY-III-MCP-SDK-CENTRALIZATION-R003 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [x] T003 [US1] CONN-FIREFLY-III-MCP-SDK-CENTRALIZATION-R003 Run on the scion-sdk the connector declares: bind the installed-version test.
