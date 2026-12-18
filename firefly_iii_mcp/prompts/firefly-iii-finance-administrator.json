@@ -152,9 +152,11 @@
         "firefly_iii_delete_webhook_message",
         "firefly_iii_delete_webhook_message_attempt",
         "firefly_iii_destroy_data",
+        "firefly_iii_disable_currency",
         "firefly_iii_fire_rule",
         "firefly_iii_fire_rule_group",
-        "firefly_iii_purge_data"
+        "firefly_iii_purge_data",
+        "firefly_iii_submit_webhook"
       ],
       "never": [
         "Delete, purge or destroy data without explicit approval and a reviewable intent",

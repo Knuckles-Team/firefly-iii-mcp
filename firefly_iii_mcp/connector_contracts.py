@@ -2028,3 +2028,8 @@ ROLES = (
         ),
     ),
 )
+
+
+EFFECTS = {
+    "firefly_iii_submit_webhook": "destructive",
+}

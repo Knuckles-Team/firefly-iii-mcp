@@ -136,6 +136,7 @@
         "firefly_iii_delete_transaction",
         "firefly_iii_delete_transaction_journal",
         "firefly_iii_delete_transaction_link",
+        "firefly_iii_disable_currency",
         "firefly_iii_trigger_recurrence_recurrence"
       ],
       "never": [
