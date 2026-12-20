@@ -38,16 +38,22 @@ Agents rely on `firefly-iii-mcp` declaring its whole surface: an ontology that r
 
 - If `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R001` is not met, its proving test fails: default content.
 - If `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R002` is not met, its proving test fails: surface completeness.
+- If `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R005` is not met, its proving test fails: a value-bearing configuration read is served read-only or hollowed by a model that constrains nothing.
+- If `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R006` is not met, its proving test fails: a served annotation deviates from its Api declaration or a write tool lacks its explicit declaration.
 
 ## Requirements
 
 - **FR-001**: Default content. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Surface completeness. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R002`.
+- **FR-003**: The value-bearing configuration reads are destructive with their real content. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R005`.
+- **FR-004**: Every write tool is explicitly declared destructive and every served tool carries the effect its Api method declares. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R006`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R001`.
 - **SC-002**: The surface audit reports no gap for the ontology, contracts, links and prompts. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R002`.
+- **SC-003**: Both served configuration reads are declared and served destructive behind the confirmation gate and return their real content. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R005`.
+- **SC-004**: The effect check over the whole served surface reports 0 violations: every write declared, every annotation matched. Rows: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R006`.
 
 ## Assumptions
 
@@ -60,6 +66,8 @@ Agents rely on `firefly-iii-mcp` declaring its whole surface: an ontology that r
 |---|---|---|---|---|
 | FR-001 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
