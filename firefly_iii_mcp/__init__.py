@@ -54,11 +54,13 @@ __all__.extend(["_MCP_AVAILABLE"])
 
 from scion_sdk.connector import Connector
 
+from firefly_iii_mcp import tool_effects
 from firefly_iii_mcp.api import ApiClientFireflyIii
 from firefly_iii_mcp.auth import get_client
 
 connector = Connector(
     api=ApiClientFireflyIii,
     get_client=get_client,
+    extra_registrations=(tool_effects.register_tool_effects,),
     instructions="Firefly III MCP MCP Server — condensed and verbose tool surfaces.",
 )
