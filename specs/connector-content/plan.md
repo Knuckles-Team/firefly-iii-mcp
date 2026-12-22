@@ -81,5 +81,8 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 The rows of `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R010` start at the host call, reach the served tool and end at the client method that each row names.
 ## Cross-repo seams
 
+- The SDK's agent findings and coverage command (`SCION-CONNECTOR-CONTROL-R961.2`). Contract: [contracts/agent-coverage.md](contracts/agent-coverage.md).
+- The effects gate (`PIPE-GATES-R135`). Contract: [contracts/effect-classification.md](contracts/effect-classification.md).
+- Contract — shared vocabulary, roles and write rules: `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R010.1`. Contract: [household-and-outreach-seam.md](contracts/household-and-outreach-seam.md).
 - Seam: the surface aggregator read (PIPE-GATES-R014.17): `CONN-FIREFLY-III-MCP-CONNECTOR-CONTENT-R004`. Contract: [surface-aggregator-read.md](contracts/surface-aggregator-read.md).
 The cited owner rows are library capabilities the connector calls in process; spec.md names them.
